@@ -187,7 +187,7 @@ export async function POST(request: NextRequest) {
       process.env.SMTP_FROM || smtpUser;
 
     const teamEmail =
-      process.env.TEAM_EMAIL || "enquiry@globalbusinesssummits.com";
+      process.env.TEAM_EMAIL || "info@globalbusinesssummits.com";
 
     if (
       !smtpUser ||
