@@ -1,6 +1,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { appendSponsorshipLead } from "@/lib/google-sheets";
 
 export const runtime = "nodejs";
 
@@ -175,6 +176,37 @@ export async function POST(request: NextRequest) {
       dateStyle: "medium",
       timeStyle: "short",
     });
+
+    // Save sponsorship enquiry to Google Sheets
+// Save sponsorship enquiry to Google Sheets
+let sheetResult;
+
+try {
+  sheetResult = await appendSponsorshipLead({
+    submittedAt,
+    fullName,
+    organisation: companyName,
+    jobTitle: title,
+    email: businessEmail,
+    phoneNumber: phone,
+    companyWebsite,
+    sponsorInterest,
+    sponsorLevel,
+    sponsorObjectives,
+  });
+
+  console.log("Sponsorship lead successfully saved:", sheetResult);
+} catch (sheetError) {
+  console.error("Sponsorship Google Sheets error:", sheetError);
+
+  return NextResponse.json(
+    {
+      success: false,
+      message: "Unable to save your sponsorship enquiry. Please try again.",
+    },
+    { status: 503 }
+  );
+}
 
     const interestsText = sponsorInterest.length
       ? sponsorInterest.join(", ")

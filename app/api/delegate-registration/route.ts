@@ -1,6 +1,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { appendDelegateLead } from "@/lib/google-sheets";
 
 export const runtime = "nodejs";
 
@@ -235,6 +236,45 @@ export async function POST(request: NextRequest) {
         timeStyle: "short",
       }
     );
+
+ // SAVE DELEGATE LEAD TO GOOGLE SHEETS
+
+try {
+  const sheetsResult = await appendDelegateLead({
+    submittedAt,
+    fullName,
+    organisation,
+    jobTitle,
+    email,
+    phoneNumber,
+    heardFrom,
+    referralCode,
+    agreeTerms,
+    marketingConsent,
+  });
+
+  console.log(
+    "Delegate saved successfully:",
+    sheetsResult
+  );
+
+} catch (error) {
+
+  console.error(
+    "Google Sheets save failed:",
+    error
+  );
+
+  return NextResponse.json(
+    {
+      success: false,
+      message:
+        "Unable to save registration. Please try again.",
+    },
+    { status: 503 }
+  );
+
+}
 
     const marketingConsentText =
       marketingConsent ? "Yes" : "No";
