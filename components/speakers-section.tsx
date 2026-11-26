@@ -20,13 +20,13 @@ const speakers = [
     organisation: "SEBI",
     image: "/images/speakers/ram-mohan-rao.png",
   },
-  // {
-  //   id: 7,
-  //   name: "Sanjeev Rastogi",
-  //   designation: "Group Head & CEO",
-  //   organisation: "GCC Center, Adani Group",
-  //   image: "/images/speakers/sanjeev-rastogi.png",
-  // },
+  {
+    id: 7,
+    name: "Sanjeev Rastogi",
+    designation: "Head",
+    organisation: "Group Policy Service (Ex. CEO GCC), Adani Group",
+    image: "/images/speakers/sanjeev-rastogi.png",
+  },
   {
     id: 1,
     name: "N. Ramesh",
@@ -58,19 +58,20 @@ const speakers = [
     image: "/images/speakers/ashish-aggarwal.jpg",
   },
   {
-    id: 9,
-    name: "Krishnanand B",
-    designation: "Chief Privacy, AI Governance, and Data Protection",
+    id: 12,
+    name: "Binit Jha",
+    designation: "Chief Data Officer",
     organisation: "IDBI Bank",
-    image: "/images/speakers/krishnanand-b.jpg",
+    image: "/images/speakers/binit-jha.png",
   },
-  // {
-  //   id: 10,
-  //   name: "Amit Ghodekar",
-  //   designation: "Global CISO",
-  //   organisation: "Aramex International",
-  //   image: "/images/speakers/amit-ghodekar.png",
-  // },
+  
+  {
+    id: 10,
+    name: "Amit Ghodekar",
+    designation: "Global CISO",
+    organisation: "Aramex International",
+    image: "/images/speakers/amit-ghodekar.png",
+  },
   {
     id: 5,
     name: "Dr. Saurabh Pramanick, PhD",
@@ -84,6 +85,13 @@ const speakers = [
     designation: "Chief Risk Officer",
     organisation: "Bharti AXA Life Insurance",
     image: "/images/speakers/neelaksshi-shaalla.jpg",
+  },
+  {
+    id: 9,
+    name: "Krishnanand B",
+    designation: "Chief Privacy, AI Governance, and Data Protection",
+    organisation: "IDBI Bank",
+    image: "/images/speakers/krishnanand-b.jpg",
   },
   {
     id: 11,
@@ -201,7 +209,7 @@ export function SpeakersSection() {
           </p>
 
           <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#D8BD8B]">
-            21 January 2027 · Mumbai, India
+            21 January 2027 · Radisson Blu Mumbai International Airport
           </p>
         </div> */}
       </div>

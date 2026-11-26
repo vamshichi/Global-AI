@@ -73,7 +73,7 @@ export function Agenda() {
 
               <div>
                 <p className="text-sm font-semibold">21 January 2027</p>
-                <p className="text-xs text-[#526B89]">Mumbai, India</p>
+                <p className="text-xs text-[#526B89]">Radisson Blu Mumbai International Airport</p>
               </div>
             </div>
           </motion.div>

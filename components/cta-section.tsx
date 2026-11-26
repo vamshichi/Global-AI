@@ -95,7 +95,7 @@ export function CtaSection() {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-medium uppercase tracking-[0.16em] text-white/65 sm:text-xs">
               <span>21 January 2027</span>
               <span className="h-1 w-1 rounded-full bg-[#C5A46D]" />
-              <span>Mumbai, India</span>
+              <span>Radisson Blu Mumbai International Airport</span>
               <span className="h-1 w-1 rounded-full bg-[#C5A46D]" />
               <span>AI GRCS Summit India</span>
             </div>

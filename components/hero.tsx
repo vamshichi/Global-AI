@@ -177,7 +177,7 @@ export function Hero() {
 
             <div className="flex items-center justify-center gap-2 text-xs text-white/90 sm:text-sm">
               <MapPin size={16} className="text-[#D7C5FF]" />
-              Mumbai, India
+              Radisson Blu Mumbai International Airport
             </div>
 
             <div className="hidden h-4 w-px bg-white/30 sm:block" />

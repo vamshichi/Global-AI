@@ -277,7 +277,7 @@ EVENT DETAILS
 
 AI GRCS Summit India 2027
 Date: 21 January 2027
-Location: Mumbai, India
+Location: Radisson Blu Mumbai International Airport
       `.trim(),
 
       html: `
@@ -457,7 +457,7 @@ Location: Mumbai, India
               font-size:13px;
             ">
               AI GRCS Summit India 2027<br/>
-              21 January 2027 · Mumbai, India
+              21 January 2027 · Radisson Blu Mumbai International Airport
             </p>
 
           </div>

@@ -114,7 +114,7 @@ export function Stats() {
             {/* EVENT DATE - DESKTOP */}
             <div className="absolute right-4 top-4 z-10 hidden border border-white/30 bg-[#102A56]/65 px-4 py-3 backdrop-blur-sm sm:block md:right-6 md:top-6">
               <p className="text-[9px] uppercase tracking-[0.16em] text-white/70">
-                Mumbai, India
+                Radisson Blu Mumbai International Airport
               </p>
 
               <p className="mt-1 text-xs font-semibold text-white md:text-sm">
@@ -126,7 +126,7 @@ export function Stats() {
           {/* EVENT DATE - MOBILE */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#0B1E3B] px-4 py-3 sm:hidden">
             <span className="text-[10px] uppercase tracking-[0.12em] text-white/60">
-              Mumbai, India
+              Radisson Blu Mumbai International Airport
             </span>
 
             <span className="text-[11px] font-semibold text-white">

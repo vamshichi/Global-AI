@@ -63,7 +63,7 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs uppercase tracking-[0.15em] text-white/45">
             <span>21 January 2027</span>
             <span className="hidden h-1 w-1 rounded-full bg-blue-300 sm:block" />
-            <span className="text-blue-200">Mumbai, India</span>
+            <span className="text-blue-200">Radisson Blu Mumbai International Airport</span>
           </div>
 
           <div className="flex items-center gap-2 text-xs text-white/35">
