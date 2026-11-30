@@ -99,6 +99,13 @@ const speakers = [
     designation: "CISO",
     organisation: "Indifi Capital",
     image: "/images/speakers/prafful-goel.jpg",
+  },
+  {
+    id: 13,
+    name: "Prasanna Lohar",
+    designation: "Founder",
+    organisation: "India Blockchain Forum",
+    image: "/images/speakers/prasanna-lohar.jpeg",
   }
   
 ];

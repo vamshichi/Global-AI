@@ -21,30 +21,30 @@ const siteUrl = "https://www.aigrcssummit.in";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
-  title: "Global AI GRCS Summit India 2026 | AI Governance, Risk & Compliance",
+  title: "Global AI GRCS Summit India 2027 | AI Governance, Risk & Compliance",
 
   description:
-    "Global AI GRCS Summit India 2026 brings together senior leaders, regulators, risk officers, CISOs, CIOs and boards shaping trusted AI governance in India.",
+    "Global AI GRCS Summit India 2027 brings together senior leaders, regulators, risk officers, CISOs, CIOs and boards shaping trusted AI governance in India.",
 
   alternates: {
     canonical: "/",
   },
 
   openGraph: {
-    title: "Global AI GRCS Summit India 2026",
+    title: "Global AI GRCS Summit India 2027",
     description:
-      "From AI Adoption to AI Accountability. One day, one room, every regulator, risk officer and board that matters. 26 November 2026, Mumbai.",
+      "From AI Adoption to AI Accountability. One day, one room, every regulator, risk officer and board that matters. 26 November 2027, Mumbai.",
     url: siteUrl,
-    siteName: "Global AI GRCS Summit India 2026",
+    siteName: "Global AI GRCS Summit India 2027",
     locale: "en_IN",
     type: "website",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Global AI GRCS Summit India 2026",
+    title: "Global AI GRCS Summit India 2027",
     description:
-      "From AI Adoption to AI Accountability. 26 November 2026, Mumbai.",
+      "From AI Adoption to AI Accountability. 26 November 2027, Mumbai.",
   },
 };
 
