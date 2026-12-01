@@ -23,8 +23,8 @@ const speakers = [
   {
     id: 7,
     name: "Sanjeev Rastogi",
-    designation: "Head",
-    organisation: "Group Policy Service (Ex. CEO GCC), Adani Group",
+    designation: "Head – Group Policy Service (Ex. GCC CEO)",
+    organisation: "Adani Group",
     image: "/images/speakers/sanjeev-rastogi.png",
   },
   {

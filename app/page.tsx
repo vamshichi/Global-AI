@@ -15,6 +15,8 @@ import { RegistrationSection } from "@/components/registration-section";
 import { Footer } from "@/components/footer";
 import { SponsorshipBenefits } from "@/components/SponsorshipBenefits";
 import { MediaPartners } from "@/components/MediaPartners";
+import { Contact } from "lucide-react";
+import ContactCTASection from "@/components/ContactCTASection";
 
 export default function Home() {
   return (
@@ -36,6 +38,7 @@ export default function Home() {
         {/* <VenueSection /> */}
         {/* <InsightsSection /> */}
         <CtaSection />
+        <ContactCTASection />
         {/* <RegistrationSection /> */}
       </main>
       <Footer />
