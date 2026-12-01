@@ -60,7 +60,7 @@ export default function AboutSummit() {
     <section
       id="about"
       className="relative isolate overflow-hidden bg-[#080E18]
-        px-5 py-24 text-white sm:px-10 sm:py-32 lg:px-16 lg:py-36"
+        px-5 py-14 text-white sm:px-10 sm:py-12 lg:px-16 lg:py-16"
     >
       {/* Ambient lighting */}
       <div
@@ -111,15 +111,13 @@ export default function AboutSummit() {
           >
             <h2 className="max-w-3xl text-4xl font-medium
               leading-[1.08] tracking-[-0.045em]
-              sm:text-5xl md:text-6xl xl:text-7xl"
+              sm:text-3xl md:text-4xl xl:text-6xl"
             >
-              AI Is the Opportunity.
-              <br />
-              <span className="mt-2 inline-block bg-gradient-to-r
+              AI Is the Opportunity <span className="mt-2 inline-block bg-gradient-to-r
                 from-[#F3E5C1] via-[#D6B779] to-[#B9904A]
                 bg-clip-text text-transparent"
               >
-                Trust Is the Foundation.
+                Trust Is the Foundation
               </span>
             </h2>
 
@@ -252,7 +250,7 @@ export default function AboutSummit() {
         </motion.div>
 
         {/* Closing statement */}
-        <motion.div
+        {/* <motion.div
           variants={reveal}
           initial="hidden"
           whileInView="visible"
@@ -272,7 +270,7 @@ export default function AboutSummit() {
           >
             Global AI GRCS Summit · Dubai
           </span>
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );

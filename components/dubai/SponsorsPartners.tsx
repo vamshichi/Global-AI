@@ -13,6 +13,8 @@ import {
   Network,
 } from "lucide-react";
 
+import { useRegistrationModal } from "./RegistrationModalProvider";
+
 const partnershipBenefits = [
   {
     icon: Target,
@@ -78,11 +80,13 @@ export default function SponsorsPartners() {
     },
   };
 
+  const { openRegistration } = useRegistrationModal();
+
   return (
     <section
       id="sponsors"
       className="relative isolate overflow-hidden bg-[#080E18]
-        px-5 py-24 text-white sm:px-10 sm:py-32 lg:px-16 lg:py-36"
+        px-5 py-14 text-white sm:px-10 sm:py-12 lg:px-16 lg:py-16"
     >
       {/* Background lighting */}
       <div
@@ -120,9 +124,9 @@ export default function SponsorsPartners() {
 
             <h2 className="max-w-4xl text-4xl font-medium
               leading-[1.06] tracking-[-0.045em]
-              sm:text-5xl md:text-6xl xl:text-7xl"
+              sm:text-3xl md:text-4xl xl:text-6xl"
             >
-              Own the Conversation.
+              Own the Conversation
               <br />
               <span className="bg-gradient-to-r from-[#F3E5C1]
                 via-[#D6B779] to-[#B9904A] bg-clip-text
@@ -130,7 +134,7 @@ export default function SponsorsPartners() {
               >
                 Connect with Trusted
                 <br className="hidden sm:block" />
-                AI Decision-Makers.
+                AI Decision-Makers
               </span>
             </h2>
           </div>
@@ -149,8 +153,8 @@ export default function SponsorsPartners() {
               AI deployment.
             </p>
 
-            <a
-              href="#sponsorship-enquiry"
+            {/* <button
+              onClick={() => openRegistration("sponsor")}
               className="group mt-8 inline-flex min-h-14 items-center
                 justify-center gap-3 bg-[#D6B779] px-7 py-4
                 text-xs font-bold uppercase tracking-[0.12em]
@@ -165,7 +169,7 @@ export default function SponsorsPartners() {
                 className="transition-transform duration-300
                   group-hover:translate-x-1"
               />
-            </a>
+            </button> */}
           </div>
         </motion.div>
 
@@ -227,7 +231,7 @@ export default function SponsorsPartners() {
         </div>
 
         {/* Global editions */}
-        <motion.div
+        {/* <motion.div
           variants={reveal}
           initial="hidden"
           whileInView="visible"
@@ -261,10 +265,10 @@ export default function SponsorsPartners() {
               compliant and secure enterprise AI.
             </p>
           </div>
-        </motion.div>
+        </motion.div> */}
 
         {/* Edition cards */}
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        {/* <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {editions.map((edition, index) => {
             const Icon = edition.icon;
 
@@ -377,7 +381,7 @@ export default function SponsorsPartners() {
               </motion.article>
             );
           })}
-        </div>
+        </div> */}
 
         {/* Sponsorship enquiry anchor */}
         <div
@@ -408,8 +412,8 @@ export default function SponsorsPartners() {
             </p>
           </div>
 
-          <a
-            href="/contact/?type=sponsorship"
+          <button
+            onClick={() => openRegistration("sponsor")}
             className="group mt-7 inline-flex min-h-14 shrink-0
               items-center justify-center gap-3 border border-[#D6B779]/50
               px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em]
@@ -421,13 +425,13 @@ export default function SponsorsPartners() {
               size={16}
               className="transition-transform group-hover:translate-x-1"
             />
-          </a>
+          </button>
         </div>
 
-        <p className="mt-6 text-[10px] leading-5 text-white/35">
+        {/* <p className="mt-6 text-[10px] leading-5 text-white/35">
           Global edition links are proposed routes. Confirm that the
           destination pages exist before publishing.
-        </p>
+        </p> */}
       </div>
     </section>
   );

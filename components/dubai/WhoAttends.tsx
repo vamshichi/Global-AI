@@ -17,6 +17,8 @@ import {
   Workflow,
 } from "lucide-react";
 
+import { useRegistrationModal } from "./RegistrationModalProvider";
+
 const audience = [
   {
     icon: Building2,
@@ -90,6 +92,7 @@ const benefits = [
 
 export default function WhoAttends() {
   const reduceMotion = useReducedMotion();
+  const { openRegistration } = useRegistrationModal();
 
   const reveal = {
     hidden: { opacity: 0, y: reduceMotion ? 0 : 22 },
@@ -107,7 +110,7 @@ export default function WhoAttends() {
     <section
       id="who-attends"
       className="relative isolate overflow-hidden bg-[#080E18]
-        px-5 py-24 text-white sm:px-10 sm:py-32 lg:px-16 lg:py-36"
+        px-5 py-14 text-white sm:px-10 sm:py-12 lg:px-16 lg:py-16"
     >
       {/* Background lighting */}
       <div
@@ -145,15 +148,15 @@ export default function WhoAttends() {
 
             <h2 className="max-w-4xl text-4xl font-medium
               leading-[1.06] tracking-[-0.045em]
-              sm:text-5xl md:text-6xl xl:text-7xl"
+              sm:text-3xl md:text-4xl xl:text-6xl"
             >
-              The People Who Shape AI.
+              The People Who Shape AI
               <br />
               <span className="bg-gradient-to-r from-[#F3E5C1]
                 via-[#D6B779] to-[#B9904A] bg-clip-text
                 text-transparent"
               >
-                The Decisions That Matter.
+                The Decisions That Matter
               </span>
             </h2>
           </div>
@@ -344,8 +347,8 @@ export default function WhoAttends() {
 
             {/* CTA */}
             <div className="relative border-t border-white/10 p-6 sm:p-8">
-              <a
-                href="#register"
+              <button
+                onClick={() => openRegistration("delegate")}
                 className="group flex min-h-14 w-full items-center
                   justify-center gap-3 bg-[#D6B779] px-6 py-4
                   text-center text-xs font-bold uppercase
@@ -356,13 +359,14 @@ export default function WhoAttends() {
                   focus-visible:outline-offset-4 focus-visible:outline-amber-200"
               >
                 Secure Your Delegate Pass
+               
 
                 <ArrowRight
                   size={17}
                   className="transition-transform duration-300
                     group-hover:translate-x-1"
                 />
-              </a>
+              </button>
 
               <p className="mt-4 text-center text-[10px] leading-5
                 text-white/40"
@@ -374,7 +378,7 @@ export default function WhoAttends() {
         </div>
 
         {/* Footer note */}
-        <div className="mt-10 flex flex-col gap-3 border-t
+        {/* <div className="mt-10 flex flex-col gap-3 border-t
           border-white/10 pt-6 sm:flex-row sm:items-center
           sm:justify-between"
         >
@@ -387,7 +391,7 @@ export default function WhoAttends() {
           >
             Global AI GRCS Summit · Dubai 2027
           </span>
-        </div>
+        </div> */}
       </div>
     </section>
   );

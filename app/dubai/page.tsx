@@ -6,10 +6,13 @@ import OurMission from "@/components/dubai/OurMission";
 import WhoAttends from "@/components/dubai/WhoAttends";
 import SpeakersSection from "@/components/dubai/SpeakersSection";
 import SponsorsPartners from "@/components/dubai/SponsorsPartners";
+import Navbar from "@/components/dubai/Navbar";
+import Footer from "@/components/dubai/Footer";
 
 export default function Home() {
   return (
     <>
+        <Navbar />
         <Hero />
         <AboutSummit />
         <WhyDubai />
@@ -18,6 +21,7 @@ export default function Home() {
         <WhoAttends />
         <SpeakersSection />
         <SponsorsPartners />
+        <Footer />
     </>
   );
 }

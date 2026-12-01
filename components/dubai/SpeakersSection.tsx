@@ -17,6 +17,8 @@ import {
   Users,
 } from "lucide-react";
 
+import { useRegistrationModal } from "./RegistrationModalProvider";
+
 const expertise = [
   "Enterprise AI",
   "Cybersecurity",
@@ -27,6 +29,7 @@ const expertise = [
 ];
 
 export default function SpeakersSection() {
+  const { openRegistration } = useRegistrationModal();
   const reduceMotion = useReducedMotion();
   const [formOpen, setFormOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -85,7 +88,7 @@ export default function SpeakersSection() {
     <section
       id="speakers"
       className="relative isolate overflow-hidden bg-[#080E18]
-        px-5 py-24 text-white sm:px-10 sm:py-32 lg:px-16 lg:py-36"
+        px-5 py-14 text-white sm:px-10 sm:py-12 lg:px-16 lg:py-16"
     >
       {/* Background lighting */}
       <div
@@ -115,7 +118,7 @@ export default function SpeakersSection() {
             <div className="mb-7 flex items-center gap-3">
               <span className="h-px w-10 bg-[#D6B779]" />
               <span className="text-[10px] font-semibold uppercase
-                tracking-[0.28em] text-[#D6B779] sm:text-xs"
+                tracking-[0.28em] text-[#D6B779] sm:text-xl"
               >
                 The Speakers
               </span>
@@ -128,7 +131,7 @@ export default function SpeakersSection() {
 
             <h2 className="max-w-4xl text-4xl font-medium
               leading-[1.06] tracking-[-0.045em]
-              sm:text-5xl md:text-6xl xl:text-7xl"
+              sm:text-3xl md:text-4xl xl:text-6xl"
             >
               The Voices Shaping
               <br />
@@ -138,7 +141,7 @@ export default function SpeakersSection() {
                 via-[#D6B779] to-[#B9904A] bg-clip-text
                 text-transparent"
               >
-                Trusted AI.
+                Trusted AI
               </span>
             </h2>
           </div>
@@ -274,11 +277,7 @@ export default function SpeakersSection() {
 
               <button
                 type="button"
-                onClick={() => {
-                  setFormOpen(true);
-                  setSubmitted(false);
-                  setError("");
-                }}
+                onClick={() => openRegistration("speaker")}
                 className="group mt-9 inline-flex min-h-12 w-fit
                   items-center gap-3 border border-[#D6B779]/50
                   px-5 py-3 text-[10px] font-semibold uppercase
@@ -405,11 +404,7 @@ export default function SpeakersSection() {
 
           <button
             type="button"
-            onClick={() => {
-              setFormOpen(true);
-              setSubmitted(false);
-              setError("");
-            }}
+            onClick={() => openRegistration("speaker")}
             className="group inline-flex min-h-14 items-center
               justify-center gap-3 bg-[#D6B779] px-7 py-4
               text-xs font-bold uppercase tracking-[0.12em]

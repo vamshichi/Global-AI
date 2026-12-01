@@ -66,7 +66,7 @@ export default function OurMission() {
     <section
       id="our-mission"
       className="relative isolate overflow-hidden bg-[#080E18]
-        px-5 py-24 text-white sm:px-10 sm:py-32 lg:px-16 lg:py-36"
+        px-5 py-14 text-white sm:px-10 sm:py-12 lg:px-16 lg:py-16"
     >
       {/* Ambient background */}
       <div
@@ -255,7 +255,7 @@ export default function OurMission() {
         </div>
 
         {/* Closing line */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -273,7 +273,7 @@ export default function OurMission() {
           >
             One trusted AI future
           </span>
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );
