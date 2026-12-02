@@ -10,13 +10,13 @@ import {
 } from "lucide-react";
 
 import { agendaBlocks } from "@/data/agenda";
-import FormModal, { type FormType } from "@/components/FormModal";
+import { useRegistrationModal } from "@/components/RegistrationModalProvider";
 
 export function Agenda() {
   const reducedMotion = useReducedMotion();
 
   const [expandedBlocks, setExpandedBlocks] = useState<string[]>([]);
-  const [activeForm, setActiveForm] = useState<FormType>(null);
+  const { openForm } = useRegistrationModal();
 
   const toggleBlock = (id: string) => {
     setExpandedBlocks((current) =>
@@ -205,7 +205,7 @@ export function Agenda() {
 
             <motion.button
               type="button"
-              onClick={() => setActiveForm("delegate")}
+              onClick={() => openForm("delegate")}
               whileHover={reducedMotion ? undefined : { y: -3 }}
               whileTap={reducedMotion ? undefined : { scale: 0.97 }}
               className="inline-flex min-h-11 items-center justify-center gap-3 bg-[#174B89] px-5 py-6 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-[#102A56]"
@@ -219,10 +219,10 @@ export function Agenda() {
       </section>
 
       {/* Delegate Registration Popup */}
-      <FormModal
+      {/* <FormModal
         type={activeForm}
         onClose={() => setActiveForm(null)}
-      />
+      /> */}
     </>
   );
 }

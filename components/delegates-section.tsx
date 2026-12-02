@@ -7,11 +7,11 @@ import { DelegateProfile } from "@/components/delegate-profile";
 import { IndustryMix } from "@/components/industry-mix";
 import { ArrowUpRight } from "lucide-react";
 
-import FormModal, { type FormType } from "@/components/FormModal";
+import { useRegistrationModal } from "@/components/RegistrationModalProvider";
 
 export function DelegatesSection() {
   const reducedMotion = useReducedMotion();
-  const [activeForm, setActiveForm] = useState<FormType>(null);
+  const { openForm } = useRegistrationModal();
 
   const reveal = (delay = 0) => ({
     initial: reducedMotion ? false : { opacity: 0, y: 22 },
@@ -110,7 +110,7 @@ export function DelegatesSection() {
 
             <motion.button
               type="button"
-              onClick={() => setActiveForm("delegate")}
+              onClick={() => openForm("delegate")}
               whileHover={
                 reducedMotion ? undefined : { y: -3 }
               }
@@ -128,10 +128,10 @@ export function DelegatesSection() {
       </section>
 
       {/* Delegate Registration Modal */}
-      <FormModal
+      {/* <FormModal
         type={activeForm}
         onClose={() => setActiveForm(null)}
-      />
+      /> */}
     </>
   );
 }

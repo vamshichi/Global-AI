@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
 import { StormTimeline } from "@/components/storm-timeline";
@@ -6,42 +7,54 @@ import { ExperiencesSection } from "@/components/experiences-section";
 import { WhyAttend } from "@/components/why-attend";
 import { Agenda } from "@/components/agenda";
 import { SpeakersSection } from "@/components/speakers-section";
-import { PartnerSection } from "@/components/partner-section";
 import { DelegatesSection } from "@/components/delegates-section";
-import { VenueSection } from "@/components/venue-section";
-import { InsightsSection } from "@/components/insights-section";
 import { CtaSection } from "@/components/cta-section";
-import { RegistrationSection } from "@/components/registration-section";
 import { Footer } from "@/components/footer";
 import { SponsorshipBenefits } from "@/components/SponsorshipBenefits";
 import { MediaPartners } from "@/components/MediaPartners";
-import { Contact } from "lucide-react";
 import ContactCTASection from "@/components/ContactCTASection";
+import { Suspense } from "react";
+
+import { RegistrationModalProvider } from "@/components/RegistrationModalProvider";
 
 export default function Home() {
   return (
-    <>
+    <RegistrationModalProvider>
       <Navbar />
       <main>
-        <Hero />
+        <Suspense fallback={<div className="min-h-screen bg-[#101827]" />}>
+          <Hero />
+        </Suspense>
+
         <StormTimeline />
         <Stats />
         <ExperiencesSection />
         <WhyAttend />
-        
-        <Agenda />
-        <MediaPartners />
-        <SponsorshipBenefits />
-        <SpeakersSection />
-        {/* <PartnerSection /> */}
+
+        <Suspense fallback={<div className="min-h-screen bg-[#101827]" />}>
+          <Agenda />
+        </Suspense>
+
+        <Suspense fallback={<div className="min-h-screen bg-[#101827]" />}>
+          <MediaPartners />
+        </Suspense>
+
+        <Suspense fallback={<div className="min-h-screen bg-[#101827]" />}>
+          <SponsorshipBenefits />
+        </Suspense>
+
+        <Suspense fallback={<div className="min-h-screen bg-[#101827]" />}>
+          <SpeakersSection />
+        </Suspense>
+
         <DelegatesSection />
-        {/* <VenueSection /> */}
-        {/* <InsightsSection /> */}
+
         <CtaSection />
+
         <ContactCTASection />
-        {/* <RegistrationSection /> */}
       </main>
+
       <Footer />
-    </>
+    </RegistrationModalProvider>
   );
 }

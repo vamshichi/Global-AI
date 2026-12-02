@@ -6,6 +6,10 @@ import { motion, useReducedMotion } from "framer-motion";
 
 const associationPartners = [
   {
+    name: "Association Partner 0",
+    logo: "/images/association-partners/face.png",
+  },
+  {
     name: "Association Partner 1",
     logo: "/images/association-partners/partner-1.png",
   },
@@ -132,26 +136,26 @@ export function MediaPartners() {
   </motion.div>
 
   {/* Centre the two logos together */}
-  <div className="mx-auto flex max-w-[620px] flex-wrap items-center justify-center gap-x-12 gap-y-5">
-    {associationPartners.map((partner, index) => (
-      <motion.div
-        key={partner.name}
-        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4, delay: index * 0.08 }}
-        className="relative h-20 w-[190px] shrink-0 sm:w-[210px]"
-      >
-        <Image
-          src={partner.logo}
-          alt={partner.name}
-          fill
-          sizes="210px"
-          className="object-contain"
-        />
-      </motion.div>
-    ))}
-  </div>
+  <div className="mx-auto grid max-w-[900px] grid-cols-2 items-center justify-items-center gap-x-8 gap-y-8 sm:grid-cols-3">
+  {associationPartners.map((partner, index) => (
+    <motion.div
+      key={partner.name}
+      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.4, delay: index * 0.08 }}
+      className="relative h-28 w-full max-w-[240px] sm:h-32 sm:max-w-[260px]"
+    >
+      <Image
+        src={partner.logo}
+        alt={partner.name}
+        fill
+        sizes="(max-width: 640px) 45vw, 260px"
+        className="object-contain"
+      />
+    </motion.div>
+  ))}
+</div>
 </div>
 
 

@@ -5,7 +5,9 @@ import { appendDelegateLead } from "@/lib/google-sheets";
 
 export const runtime = "nodejs";
 
-/* HTML ESCAPING */
+function cleanString(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (char) => {
@@ -21,14 +23,6 @@ function escapeHtml(value: string): string {
   });
 }
 
-/* CLEAN INPUT */
-
-function cleanString(value: unknown): string {
-  return typeof value === "string" ? value.trim() : "";
-}
-
-/* ALLOWED OPTIONS */
-
 const allowedHearAboutOptions = [
   "LinkedIn",
   "Social Media",
@@ -38,28 +32,57 @@ const allowedHearAboutOptions = [
   "Other",
 ];
 
-/* POST REQUEST */
+const allowedSolutionsOptions = [
+  "AI Governance",
+  "Regulatory Compliance",
+  "Model Risk",
+  "Data Privacy / DPDP",
+  "AI Security",
+  "Audit and Assurance",
+  "Sector-Specific AI",
+  "Cybersecurity",
+  "Agentic AI",
+  "Other",
+];
+
+// Common personal email providers.
+// Add or remove domains according to your registration policy.
+const blockedEmailDomains = new Set([
+  "gmail.com",
+  "googlemail.com",
+  "yahoo.com",
+  "yahoo.co.in",
+  "ymail.com",
+  "outlook.com",
+  "hotmail.com",
+  "hotmail.co.in",
+  "live.com",
+  "live.in",
+  "icloud.com",
+  "me.com",
+  "mac.com",
+  "aol.com",
+  "protonmail.com",
+  "proton.me",
+  "gmx.com",
+  "mail.com",
+  "yandex.com",
+  "rediffmail.com",
+  "rediff.com",
+]);
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
 
-    if (
-      !body ||
-      typeof body !== "object" ||
-      Array.isArray(body)
-    ) {
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Invalid registration submission.",
-        },
+        { success: false, message: "Invalid registration submission." },
         { status: 400 }
       );
     }
 
-    /* GET FORM FIELDS */
-
+    // Form fields
     const fullName = cleanString(body.fullName);
     const organisation = cleanString(body.organisation);
     const jobTitle = cleanString(body.jobTitle);
@@ -71,8 +94,37 @@ export async function POST(request: NextRequest) {
     const agreeTerms = body.agreeTerms;
     const marketingConsent = body.marketingConsent;
 
-    /* REQUIRED FIELD VALIDATION */
+    // Validate solutions array
+    if (
+      body.solutionsInterested !== undefined &&
+      !Array.isArray(body.solutionsInterested)
+    ) {
+      return NextResponse.json(
+        { success: false, message: "Invalid solutions selection." },
+        { status: 400 }
+      );
+    }
 
+    const solutionsInterested: string[] = Array.isArray(
+      body.solutionsInterested
+    )
+      ? [...new Set(body.solutionsInterested as string[])]
+      : [];
+
+    if (
+      solutionsInterested.some(
+        (solution) =>
+          typeof solution !== "string" ||
+          !allowedSolutionsOptions.includes(solution)
+      )
+    ) {
+      return NextResponse.json(
+        { success: false, message: "Invalid solution selected." },
+        { status: 400 }
+      );
+    }
+
+    // Required fields
     if (
       !fullName ||
       !organisation ||
@@ -82,38 +134,27 @@ export async function POST(request: NextRequest) {
       !heardFrom
     ) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Please complete all required fields.",
-        },
+        { success: false, message: "Please complete all required fields." },
         { status: 400 }
       );
     }
 
-    /* TERMS VALIDATION */
-
+    // Terms validation
     if (agreeTerms !== true) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Please accept the Terms and Conditions.",
-        },
+        { success: false, message: "Please accept the Terms and Conditions." },
         { status: 400 }
       );
     }
 
     if (typeof marketingConsent !== "boolean") {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Invalid marketing consent value.",
-        },
+        { success: false, message: "Invalid marketing consent value." },
         { status: 400 }
       );
     }
 
-    /* LENGTH VALIDATION */
-
+    // Length validation
     if (
       fullName.length > 150 ||
       organisation.length > 200 ||
@@ -124,175 +165,140 @@ export async function POST(request: NextRequest) {
       referralCode.length > 100
     ) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "One or more fields are too long.",
-        },
+        { success: false, message: "One or more fields are too long." },
         { status: 400 }
       );
     }
 
-    /* EMAIL VALIDATION */
-
-    const emailRegex =
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // Email format validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(email)) {
       return NextResponse.json(
+        { success: false, message: "Please enter a valid email address." },
+        { status: 400 }
+      );
+    }
+
+    // Business email validation
+    const emailDomain = email.split("@")[1]?.toLowerCase();
+
+    if (!emailDomain || blockedEmailDomains.has(emailDomain)) {
+      return NextResponse.json(
         {
           success: false,
-          message: "Please enter a valid email address.",
+          message:
+            "Please use your official company or business email address. Personal email addresses such as Gmail, Yahoo and Outlook are not accepted.",
         },
         { status: 400 }
       );
     }
 
-    /* PHONE VALIDATION */
-
+    // Phone validation
     const phoneDigits = phoneNumber.replace(/\D/g, "");
 
     if (phoneDigits.length < 7 || phoneDigits.length > 15) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Please enter a valid phone number.",
-        },
+        { success: false, message: "Please enter a valid phone number." },
         { status: 400 }
       );
     }
 
-    /* HEARD FROM VALIDATION */
-
+    // Referral source validation
     if (!allowedHearAboutOptions.includes(heardFrom)) {
       return NextResponse.json(
-        {
-          success: false,
-          message: "Invalid referral source.",
-        },
+        { success: false, message: "Invalid referral source." },
         { status: 400 }
       );
     }
 
-    /* SMTP CONFIGURATION */
-
-    const smtpHost =
-      process.env.SMTP_HOST || "smtp.gmail.com";
-
-    const smtpPort =
-      Number(process.env.SMTP_PORT || 587);
-
+    // SMTP configuration
+    const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";
+    const smtpPort = Number(process.env.SMTP_PORT || 587);
     const smtpUser = process.env.SMTP_USER;
     const smtpPass = process.env.SMTP_PASS;
 
-    const fromEmail =
-      process.env.SMTP_FROM || smtpUser;
-
+    const fromEmail = process.env.SMTP_FROM || smtpUser;
     const teamEmail =
       process.env.TEAM_EMAIL || "info@globalbusinesssummits.com";
 
-    if (
-      !smtpUser ||
-      !smtpPass ||
-      !fromEmail ||
-      !teamEmail
-    ) {
-      console.error(
-        "Delegate registration: SMTP configuration is incomplete."
-      );
+    if (!smtpUser || !smtpPass || !fromEmail || !teamEmail) {
+      console.error("Delegate registration: SMTP configuration is incomplete.");
 
       return NextResponse.json(
-        {
-          success: false,
-          message: "Email service is not configured.",
-        },
+        { success: false, message: "Email service is not configured." },
         { status: 500 }
       );
     }
 
-    /* EMAIL TRANSPORTER */
-
     const transporter = nodemailer.createTransport({
       host: smtpHost,
       port: smtpPort,
-      secure:
-        process.env.SMTP_SECURE === "true" ||
-        smtpPort === 465,
+      secure: process.env.SMTP_SECURE === "true" || smtpPort === 465,
       auth: {
         user: smtpUser,
         pass: smtpPass,
       },
     });
 
-    /* ESCAPE VALUES FOR HTML */
+    const safe = (value: string) => escapeHtml(value);
 
-    const safe = (value: string) =>
-      escapeHtml(value);
+    const submittedAt = new Date().toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      dateStyle: "medium",
+      timeStyle: "short",
+    });
 
-    const submittedAt = new Date().toLocaleString(
-      "en-IN",
-      {
-        timeZone: "Asia/Kolkata",
-        dateStyle: "medium",
-        timeStyle: "short",
-      }
-    );
+    const solutionsText = solutionsInterested.length
+      ? solutionsInterested.join(", ")
+      : "Not specified";
 
- // SAVE DELEGATE LEAD TO GOOGLE SHEETS
+    const solutionsHtml = solutionsInterested.length
+      ? solutionsInterested
+          .map((solution) => `<li>${safe(solution)}</li>`)
+          .join("")
+      : "<li>Not specified</li>";
 
-try {
-  const sheetsResult = await appendDelegateLead({
-    submittedAt,
-    fullName,
-    organisation,
-    jobTitle,
-    email,
-    phoneNumber,
-    heardFrom,
-    referralCode,
-    agreeTerms,
-    marketingConsent,
-  });
+    const marketingConsentText = marketingConsent ? "Yes" : "No";
 
-  console.log(
-    "Delegate saved successfully:",
-    sheetsResult
-  );
+    // Save delegate lead to Google Sheets
+    try {
+      await appendDelegateLead({
+        submittedAt,
+        fullName,
+        organisation,
+        jobTitle,
+        email,
+        phoneNumber,
+        heardFrom,
+        referralCode,
+        solutionsInterested,
+        agreeTerms,
+        marketingConsent,
+      });
+    } catch (error) {
+      console.error("Google Sheets save failed:", error);
 
-} catch (error) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Unable to save registration. Please try again.",
+        },
+        { status: 503 }
+      );
+    }
 
-  console.error(
-    "Google Sheets save failed:",
-    error
-  );
-
-  return NextResponse.json(
-    {
-      success: false,
-      message:
-        "Unable to save registration. Please try again.",
-    },
-    { status: 503 }
-  );
-
-}
-
-    const marketingConsentText =
-      marketingConsent ? "Yes" : "No";
-
-    /* SEND REGISTRATION EMAIL */
-
+    // Internal notification email
     await transporter.sendMail({
       from: `"AI GRCS Summit India 2027" <${fromEmail}>`,
-
       to: teamEmail,
-
+      replyTo: email,
       subject: `New Delegate Registration — ${fullName}`,
 
       text: `
 NEW DELEGATE REGISTRATION
 
 PERSONAL DETAILS
-
 Full Name: ${fullName}
 Company / Organisation: ${organisation}
 Job Title: ${jobTitle}
@@ -300,212 +306,136 @@ Email: ${email}
 Phone Number: ${phoneNumber}
 
 REGISTRATION DETAILS
-
 Where did you hear about us?: ${heardFrom}
 Referral Code: ${referralCode || "Not provided"}
+Solutions Interested In: ${solutionsText}
 
 CONSENT DETAILS
-
 Terms and Conditions: Accepted
 Marketing Consent: ${marketingConsentText}
 
-SUBMISSION DETAILS
-
 Submitted At: ${submittedAt}
-
-EVENT DETAILS
 
 AI GRCS Summit India 2027
 Date: 21 January 2027
-Location: Radisson Blu Mumbai International Airport
+Venue: Radisson Blu Mumbai International Airport
       `.trim(),
 
       html: `
-        <div style="
-          font-family:Arial,sans-serif;
-          color:#222;
-          max-width:700px;
-          margin:auto;
-          line-height:1.6;
-        ">
-
-          <div style="
-            background:#102A56;
-            padding:24px;
-            color:#fff;
-          ">
-            <h2 style="margin:0;color:#fff;">
-              New Delegate Registration
-            </h2>
-
-            <p style="
-              margin:8px 0 0;
-              color:#dbe6f5;
-            ">
-              A new delegate registration has been
-              submitted through the website.
+        <div style="font-family:Arial,sans-serif;color:#222;max-width:700px;margin:auto;line-height:1.6;">
+          <div style="background:#102A56;padding:24px;color:#fff;">
+            <h2 style="margin:0;color:#fff;">New Delegate Registration</h2>
+            <p style="margin:8px 0 0;color:#dbe6f5;">
+              A new delegate registration has been submitted.
             </p>
           </div>
 
           <div style="padding:24px;">
-
-            <h3 style="color:#102A56;">
-              Personal Details
-            </h3>
-
-            <table
-              cellpadding="10"
-              cellspacing="0"
-              style="
-                border-collapse:collapse;
-                width:100%;
-              "
-            >
-
-              <tr>
-                <td style="border-bottom:1px solid #eee;">
-                  <strong>Full Name</strong>
-                </td>
-                <td style="border-bottom:1px solid #eee;">
-                  ${safe(fullName)}
-                </td>
-              </tr>
-
-              <tr>
-                <td style="border-bottom:1px solid #eee;">
-                  <strong>Company / Organisation</strong>
-                </td>
-                <td style="border-bottom:1px solid #eee;">
-                  ${safe(organisation)}
-                </td>
-              </tr>
-
-              <tr>
-                <td style="border-bottom:1px solid #eee;">
-                  <strong>Job Title</strong>
-                </td>
-                <td style="border-bottom:1px solid #eee;">
-                  ${safe(jobTitle)}
-                </td>
-              </tr>
-
-              <tr>
-                <td style="border-bottom:1px solid #eee;">
-                  <strong>Email</strong>
-                </td>
-                <td style="border-bottom:1px solid #eee;">
-                  ${safe(email)}
-                </td>
-              </tr>
-
-              <tr>
-                <td style="border-bottom:1px solid #eee;">
-                  <strong>Phone Number</strong>
-                </td>
-                <td style="border-bottom:1px solid #eee;">
-                  ${safe(phoneNumber)}
-                </td>
-              </tr>
-
+            <h3 style="color:#102A56;">Personal Details</h3>
+            <table cellpadding="10" cellspacing="0" style="border-collapse:collapse;width:100%;">
+              <tr><td><strong>Full Name</strong></td><td>${safe(fullName)}</td></tr>
+              <tr><td><strong>Organisation</strong></td><td>${safe(organisation)}</td></tr>
+              <tr><td><strong>Job Title</strong></td><td>${safe(jobTitle)}</td></tr>
+              <tr><td><strong>Email</strong></td><td>${safe(email)}</td></tr>
+              <tr><td><strong>Phone</strong></td><td>${safe(phoneNumber)}</td></tr>
             </table>
 
-            <h3 style="
-              color:#102A56;
-              margin-top:28px;
-            ">
-              Registration Details
-            </h3>
-
-            <table
-              cellpadding="10"
-              cellspacing="0"
-              style="
-                border-collapse:collapse;
-                width:100%;
-              "
-            >
-
-              <tr>
-                <td style="border-bottom:1px solid #eee;">
-                  <strong>Where did you hear about us?</strong>
-                </td>
-                <td style="border-bottom:1px solid #eee;">
-                  ${safe(heardFrom)}
-                </td>
-              </tr>
-
-              <tr>
-                <td style="border-bottom:1px solid #eee;">
-                  <strong>Referral Code</strong>
-                </td>
-                <td style="border-bottom:1px solid #eee;">
-                  ${safe(referralCode || "Not provided")}
-                </td>
-              </tr>
-
+            <h3 style="color:#102A56;margin-top:28px;">Registration Details</h3>
+            <table cellpadding="10" cellspacing="0" style="border-collapse:collapse;width:100%;">
+              <tr><td><strong>How they heard about us</strong></td><td>${safe(heardFrom)}</td></tr>
+              <tr><td><strong>Referral Code</strong></td><td>${safe(referralCode || "Not provided")}</td></tr>
             </table>
 
-            <h3 style="
-              color:#102A56;
-              margin-top:28px;
-            ">
-              Consent Details
-            </h3>
+            <h3 style="color:#102A56;margin-top:28px;">Solutions Interested In</h3>
+            <ul>${solutionsHtml}</ul>
 
-            <table
-              cellpadding="10"
-              cellspacing="0"
-              style="
-                border-collapse:collapse;
-                width:100%;
-              "
-            >
+            <h3 style="color:#102A56;margin-top:28px;">Consent Details</h3>
+            <p>Terms and Conditions: Accepted</p>
+            <p>Marketing Consent: ${marketingConsentText}</p>
+            <p><strong>Submitted At:</strong> ${safe(submittedAt)}</p>
 
-              <tr>
-                <td style="border-bottom:1px solid #eee;">
-                  <strong>Terms and Conditions</strong>
-                </td>
-                <td style="border-bottom:1px solid #eee;">
-                  Accepted
-                </td>
-              </tr>
-
-              <tr>
-                <td style="border-bottom:1px solid #eee;">
-                  <strong>Marketing Consent</strong>
-                </td>
-                <td style="border-bottom:1px solid #eee;">
-                  ${marketingConsentText}
-                </td>
-              </tr>
-
-            </table>
-
-            <p style="margin-top:24px;">
-              <strong>Submitted At:</strong>
-              ${safe(submittedAt)}
-            </p>
-
-            <hr style="
-              border:none;
-              border-top:1px solid #eee;
-              margin:24px 0;
-            " />
-
-            <p style="
-              color:#666;
-              font-size:13px;
-            ">
+            <hr style="border:none;border-top:1px solid #eee;margin:24px 0;" />
+            <p style="color:#666;font-size:13px;">
               AI GRCS Summit India 2027<br/>
               21 January 2027 · Radisson Blu Mumbai International Airport
             </p>
-
           </div>
         </div>
       `,
     });
 
-    /* SUCCESS RESPONSE */
+    // Delegate thank-you email
+    await transporter.sendMail({
+      from: `"Global Business Summits Group" <${fromEmail}>`,
+      to: email,
+      subject: "Thank You for Registering | AI GRCS Summit India 2027",
+
+      text: `
+Dear ${fullName},
+
+Greetings from AI GRCS Summit India 2027!
+
+Thank you for registering for the AI GRCS Summit India 2027—an exclusive gathering of 200+ senior leaders focused on AI regulations, enterprise governance, and Agentic AI security.
+
+Date: 21st January 2027
+Venue: Radisson Blu Mumbai International Airport
+
+Website: https://aigrcssummit.com
+
+Your registration request has been received. A team member will be in touch with you shortly with further confirmation.
+
+We look forward to welcoming you to the summit.
+
+Warm regards,
+Team Global Business Summit Group
+      `.trim(),
+
+      html: `
+        <div style="font-family:Arial,sans-serif;color:#263247;max-width:650px;margin:auto;line-height:1.7;border:1px solid #e8edf5;">
+          <div style="background:#102A56;padding:28px 32px;">
+            <h2 style="margin:0;color:#ffffff;font-size:22px;">
+              AI GRCS Summit India 2027
+            </h2>
+            <p style="margin:8px 0 0;color:#dbe6f5;font-size:13px;">
+              Governance | Risk | Compliance | Security
+            </p>
+          </div>
+
+          <div style="padding:32px;">
+            <p>Dear ${safe(fullName)},</p>
+
+            <p>Greetings from <strong>AI GRCS Summit India 2027!</strong></p>
+
+            <p>
+              Thank you for registering for the AI GRCS Summit India 2027—an exclusive gathering of 200+ senior leaders focused on AI regulations, enterprise governance, and Agentic AI security.
+            </p>
+
+            <div style="background:#f3f6fc;padding:20px 24px;margin:24px 0;border-left:4px solid #3E6BFF;">
+              <p style="margin:0 0 10px;"><strong>Date:</strong> 21st January 2027</p>
+              <p style="margin:0;"><strong>Venue:</strong> Radisson Blu Mumbai International Airport</p>
+            </div>
+
+            <p>
+              <strong>Website:</strong>
+              <a href="https://aigrcssummit.com" style="color:#315fce;">
+                aigrcssummit.com
+              </a>
+            </p>
+
+            <p>
+              Your registration request has been received. A team member will be in touch with you shortly with further confirmation.
+            </p>
+
+            <p>We look forward to welcoming you to the summit.</p>
+
+            <p style="margin-top:28px;">
+              Warm regards,<br/>
+              <strong>Team Global Business Summits Group</strong>
+            </p>
+          </div>
+        </div>
+      `,
+    });
 
     return NextResponse.json(
       {
@@ -515,12 +445,8 @@ Location: Radisson Blu Mumbai International Airport
       },
       { status: 200 }
     );
-
   } catch (error) {
-    console.error(
-      "Delegate registration email error:",
-      error
-    );
+    console.error("Delegate registration error:", error);
 
     return NextResponse.json(
       {

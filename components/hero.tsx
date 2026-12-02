@@ -2,7 +2,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
+
 import {
   CalendarDays,
   MapPin,
@@ -21,6 +23,9 @@ const heroVideos = [
 export function Hero() {
   const reduceMotion = useReducedMotion();
 
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   const [activeForm, setActiveForm] = useState<FormType>(null);
   const [activeVideo, setActiveVideo] = useState(0);
 
@@ -31,19 +36,109 @@ export function Hero() {
     seconds: 0,
   });
 
+  // OPEN FORM AND UPDATE URL
+  const openForm = (type: FormType) => {
+    if (!type) return;
+
+    setActiveForm(type);
+
+    const params = new URLSearchParams(
+      window.location.search
+    );
+
+    params.set("type", type);
+
+    router.push(
+      `${window.location.pathname}?${params.toString()}`,
+      { scroll: false }
+    );
+  };
+
+  // CLOSE FORM AND REMOVE URL PARAMETER
+  const closeForm = () => {
+    setActiveForm(null);
+
+    const params = new URLSearchParams(
+      window.location.search
+    );
+
+    params.delete("type");
+
+    const query = params.toString();
+
+    router.replace(
+      query
+        ? `${window.location.pathname}?${query}`
+        : window.location.pathname,
+      { scroll: false }
+    );
+  };
+
+  // OPEN FORM AUTOMATICALLY FROM URL
+  useEffect(() => {
+    const type = searchParams.get("type");
+
+    if (
+      type === "sponsor" ||
+      type === "delegate" ||
+      type === "speaker"
+    ) {
+      setActiveForm(type);
+    } else {
+      setActiveForm(null);
+    }
+  }, [searchParams]);
+
+  // HANDLE BROWSER BACK AND FORWARD
+  useEffect(() => {
+    const handlePopState = () => {
+      const params = new URLSearchParams(
+        window.location.search
+      );
+
+      const type = params.get("type");
+
+      if (
+        type === "sponsor" ||
+        type === "delegate" ||
+        type === "speaker"
+      ) {
+        setActiveForm(type);
+      } else {
+        setActiveForm(null);
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, []);
+
+  // COUNTDOWN TIMER
   useEffect(() => {
     const targetDate = new Date(
       "2027-01-21T09:00:00+05:30"
     ).getTime();
 
     const updateTimer = () => {
-      const difference = Math.max(0, targetDate - Date.now());
+      const difference = Math.max(
+        0,
+        targetDate - Date.now()
+      );
 
       setTimeLeft({
         days: Math.floor(difference / 86400000),
-        hours: Math.floor((difference / 3600000) % 24),
-        minutes: Math.floor((difference / 60000) % 60),
-        seconds: Math.floor((difference / 1000) % 60),
+        hours: Math.floor(
+          (difference / 3600000) % 24
+        ),
+        minutes: Math.floor(
+          (difference / 60000) % 60
+        ),
+        seconds: Math.floor(
+          (difference / 1000) % 60
+        ),
       });
     };
 
@@ -54,10 +149,14 @@ export function Hero() {
     return () => clearInterval(interval);
   }, []);
 
+  // BACKGROUND VIDEO
   const handleVideoEnd = () => {
-    setActiveVideo((current) => (current + 1) % heroVideos.length);
+    setActiveVideo(
+      (current) => (current + 1) % heroVideos.length
+    );
   };
 
+  // ANIMATION
   const reveal = {
     hidden: {
       opacity: 0,
@@ -119,16 +218,6 @@ export function Hero() {
             <span className="h-px w-7 bg-[#C4B5FD]" />
           </motion.div>
 
-          {/* EVENT NAME */}
-          {/* <motion.p
-            initial="hidden"
-            animate="visible"
-            variants={reveal}
-            className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-white/80 sm:text-sm"
-          >
-            The Future of AI
-          </motion.p> */}
-
           {/* MAIN HEADING */}
           <motion.h1
             initial="hidden"
@@ -150,16 +239,7 @@ export function Hero() {
             animate="visible"
             variants={reveal}
             className="mx-auto mt-5 max-w-2xl text-center"
-          >
-            {/* <p className="text-sm leading-6 text-white/90 sm:text-base md:text-sm">
-              Where global leaders shape the future of AI Governance,
-              Risk, Compliance and Security.
-            </p> */}
-
-            {/* <p className="mt-1 text-sm leading-6 text-white/75 sm:text-base">
-              One summit. One conversation. A more accountable AI future.
-            </p> */}
-          </motion.div>
+          />
 
           {/* EVENT DETAILS */}
           <motion.div
@@ -169,21 +249,30 @@ export function Hero() {
             className="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-center"
           >
             <div className="flex items-center justify-center gap-2 text-xs text-white/90 sm:text-sm">
-              <CalendarDays size={16} className="text-[#D7C5FF]" />
+              <CalendarDays
+                size={16}
+                className="text-[#D7C5FF]"
+              />
               Thursday, 21 January 2027
             </div>
 
             <div className="hidden h-4 w-px bg-white/30 sm:block" />
 
             <div className="flex items-center justify-center gap-2 text-xs text-white/90 sm:text-sm">
-              <MapPin size={16} className="text-[#D7C5FF]" />
+              <MapPin
+                size={16}
+                className="text-[#D7C5FF]"
+              />
               Radisson Blu Mumbai International Airport
             </div>
 
             <div className="hidden h-4 w-px bg-white/30 sm:block" />
 
             <div className="flex items-center justify-center gap-2 text-xs text-white/90 sm:text-sm">
-              <Users size={16} className="text-[#D7C5FF]" />
+              <Users
+                size={16}
+                className="text-[#D7C5FF]"
+              />
               200+ Senior Leaders
             </div>
           </motion.div>
@@ -196,13 +285,19 @@ export function Hero() {
             className="mt-7 w-full max-w-[460px]"
           >
             <div className="mb-3 flex items-center justify-center gap-2">
-              <Sparkles size={13} className="text-[#D7C5FF]" />
+              <Sparkles
+                size={13}
+                className="text-[#D7C5FF]"
+              />
 
               <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/90 sm:text-xs">
                 The Summit Begins In
               </p>
 
-              <Sparkles size={13} className="text-[#D7C5FF]" />
+              <Sparkles
+                size={13}
+                className="text-[#D7C5FF]"
+              />
             </div>
 
             <div className="grid grid-cols-4 gap-2 sm:gap-3">
@@ -230,39 +325,24 @@ export function Hero() {
             variants={reveal}
             className="mt-7 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
           >
+            {/* SPONSOR BUTTON */}
             <button
               type="button"
-              onClick={() => setActiveForm("sponsor")}
+              onClick={() => openForm("sponsor")}
               className="w-full bg-[#3E6BFF] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors duration-300 hover:bg-blue-700 sm:w-auto"
             >
               Become a Sponsor
             </button>
 
+            {/* DELEGATE BUTTON */}
             <button
               type="button"
-              onClick={() => setActiveForm("delegate")}
+              onClick={() => openForm("delegate")}
               className="w-full border border-white/60 bg-white/5 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-[#101827] sm:w-auto"
             >
               Apply for Delegate Invitation
             </button>
           </motion.div>
-
-          {/* VIDEO INDICATORS */}
-          {/* <div className="mt-6 flex items-center justify-center gap-2">
-            {heroVideos.map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                aria-label={`Play background video ${index + 1}`}
-                onClick={() => setActiveVideo(index)}
-                className={`h-[3px] transition-all duration-300 ${
-                  activeVideo === index
-                    ? "w-8 bg-[#D7C5FF]"
-                    : "w-4 bg-white/40 hover:bg-white/80"
-                }`}
-              />
-            ))}
-          </div> */}
 
         </div>
       </section>
@@ -270,7 +350,7 @@ export function Hero() {
       {/* FORM MODAL */}
       <FormModal
         type={activeForm}
-        onClose={() => setActiveForm(null)}
+        onClose={closeForm}
       />
     </>
   );

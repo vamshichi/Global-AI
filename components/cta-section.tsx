@@ -5,11 +5,12 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
-import FormModal, { type FormType } from "@/components/FormModal";
+import { useRegistrationModal } from "@/components/RegistrationModalProvider";
+import { FormType } from "./FormModal";
 
 export function CtaSection() {
   const reducedMotion = useReducedMotion();
-  const [activeForm, setActiveForm] = useState<FormType>(null);
+  const { openForm } = useRegistrationModal();
 
   const reveal = (delay = 0) => ({
     initial: reducedMotion ? false : { opacity: 0, y: 24 },
@@ -108,7 +109,7 @@ export function CtaSection() {
     <button
       key={action.label}
       type="button"
-      onClick={() => setActiveForm(action.type)}
+      onClick={() => openForm(action.type)}
       className={`group flex min-h-[40px] w-full flex-col justify-between border p-5 text-left transition-colors duration-300 sm:p-7 ${
         action.primary
           ? "border-[#D9BD8C] bg-[#D9BD8C] text-[#102A56] hover:bg-[#E8D3AB]"
@@ -151,10 +152,10 @@ export function CtaSection() {
       </section>
 
       {/* Popup Forms */}
-      <FormModal
+      {/* <FormModal
         type={activeForm}
         onClose={() => setActiveForm(null)}
-      />
+      /> */}
     </>
   );
 }

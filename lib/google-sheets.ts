@@ -7,6 +7,7 @@ export interface DelegateLead {
   phoneNumber: string;
   heardFrom: string;
   referralCode: string;
+  solutionsInterested: string[];
   agreeTerms: boolean;
   marketingConsent: boolean;
 }

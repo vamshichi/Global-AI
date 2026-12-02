@@ -15,21 +15,31 @@ interface FormModalProps {
   onClose: () => void;
 }
 
-export default function FormModal({ type, onClose }: FormModalProps) {
+export default function FormModal({
+  type,
+  onClose,
+}: FormModalProps) {
   useEffect(() => {
     if (!type) return;
 
     const previousOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
 
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        onClose();
+      }
     };
 
     window.addEventListener("keydown", handleEscape);
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+
       window.removeEventListener("keydown", handleEscape);
     };
   }, [type, onClose]);
@@ -40,7 +50,9 @@ export default function FormModal({ type, onClose }: FormModalProps) {
     <div
       className="fixed inset-0 z-[9999] flex items-start justify-center overflow-y-auto bg-black/75 p-3 backdrop-blur-sm sm:p-6"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
       }}
     >
       <div className="relative my-auto w-full max-w-xl overflow-hidden border border-white/10 bg-[#0b0d12] shadow-2xl">

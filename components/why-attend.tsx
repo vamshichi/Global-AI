@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -14,8 +13,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { whyAttendCards } from "@/data/why-attend";
-import FormModal, { type FormType } from "@/components/FormModal";
-
+import { useRegistrationModal } from "@/components/RegistrationModalProvider";
+import { ReactNode } from "react";
 /* -------------------------------------------------------------------------- */
 /*  KEYWORD HIGHLIGHTER                                                        */
 /*  Wrap any string and the key marketing terms get emphasised automatically.  */
@@ -148,7 +147,77 @@ const trustPoints = [
 
 export function WhyAttend() {
   const reducedMotion = useReducedMotion();
-  const [activeForm, setActiveForm] = useState<FormType>(null);
+  const { openForm } = useRegistrationModal();
+  
+  // const [activeForm, setActiveForm] = useState<FormType>(null);
+
+// Open delegate form and update URL
+// const openForm = (type: FormType) => {
+//   if (!type) return;
+
+//   setActiveForm(type);
+
+//   const params = new URLSearchParams(window.location.search);
+//   params.set("type", type);
+
+//   const newUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
+
+//   window.history.pushState({ modal: true }, "", newUrl);
+// };
+
+// Close popup and remove URL parameter
+// const closeForm = useCallback(() => {
+//   setActiveForm(null);
+
+//   const params = new URLSearchParams(window.location.search);
+//   params.delete("type");
+
+//   const query = params.toString();
+
+//   const newUrl = query
+//     ? `${window.location.pathname}?${query}${window.location.hash}`
+//     : `${window.location.pathname}${window.location.hash}`;
+
+//   window.history.replaceState({}, "", newUrl);
+// }, []);
+
+// Open popup from a direct URL
+// useEffect(() => {
+//   const params = new URLSearchParams(window.location.search);
+//   const type = params.get("type");
+
+//   if (
+//     type === "sponsor" ||
+//     type === "delegate" ||
+//     type === "speaker"
+//   ) {
+//     setActiveForm(type);
+//   }
+// }, []);
+
+// Handle browser Back and Forward
+// useEffect(() => {
+//   const handlePopState = () => {
+//     const params = new URLSearchParams(window.location.search);
+//     const type = params.get("type");
+
+//     if (
+//       type === "sponsor" ||
+//       type === "delegate" ||
+//       type === "speaker"
+//     ) {
+//       setActiveForm(type);
+//     } else {
+//       setActiveForm(null);
+//     }
+//   };
+
+//   window.addEventListener("popstate", handlePopState);
+
+//   return () => {
+//     window.removeEventListener("popstate", handlePopState);
+//   };
+// }, []);
 
   const reveal = (delay = 0) => ({
     initial: reducedMotion ? false : { opacity: 0, y: 24 },
@@ -405,7 +474,7 @@ export function WhyAttend() {
                 type="button"
                 whileHover={reducedMotion ? undefined : { y: -3 }}
                 whileTap={reducedMotion ? undefined : { scale: 0.97 }}
-                onClick={() => setActiveForm("delegate")}
+                onClick={() => openForm("delegate")}
                 className="inline-flex min-h-14 w-full shrink-0 items-center justify-center gap-4 bg-[#D8BD8B] px-8 py-3 text-sm font-bold uppercase tracking-[0.08em] text-[#102A56] shadow-[0_10px_30px_rgba(216,189,139,0.25)] transition-all duration-300 hover:bg-white sm:w-auto"
               >
                 Apply for Delegate Invitation
@@ -417,7 +486,10 @@ export function WhyAttend() {
       </section>
 
       {/* Delegate registration popup */}
-      <FormModal type={activeForm} onClose={() => setActiveForm(null)} />
+      {/* <FormModal
+  type={activeForm}
+  onClose={closeForm}
+/> */}
     </>
   );
 }

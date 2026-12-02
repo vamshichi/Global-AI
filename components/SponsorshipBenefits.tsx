@@ -17,7 +17,7 @@ import {
   Check,
 } from "lucide-react";
 
-import FormModal, { type FormType } from "@/components/FormModal";
+import { useRegistrationModal } from "@/components/RegistrationModalProvider";
 
 const benefits = [
   {
@@ -80,7 +80,7 @@ const benefits = [
 
 export function SponsorshipBenefits() {
   const reducedMotion = useReducedMotion();
-  const [activeForm, setActiveForm] = useState<FormType>(null);
+  const { openForm } = useRegistrationModal();
 
   return (
     <>
@@ -234,7 +234,7 @@ export function SponsorshipBenefits() {
 
             <motion.button
               type="button"
-              onClick={() => setActiveForm("sponsor")}
+              onClick={() => openForm("sponsor")}
               whileHover={reducedMotion ? undefined : { y: -3 }}
               whileTap={reducedMotion ? undefined : { scale: 0.97 }}
               className="inline-flex min-h-12 items-center justify-center gap-4 bg-white px-8 py-5 text-xs font-semibold uppercase tracking-[0.1em] text-[#102A56] transition-colors duration-300 hover:bg-[#DCEBFA]"
@@ -252,10 +252,10 @@ export function SponsorshipBenefits() {
       </section>
 
       {/* Partnership Enquiry Popup */}
-      <FormModal
+      {/* <FormModal
         type={activeForm}
         onClose={() => setActiveForm(null)}
-      />
+      /> */}
     </>
   );
 }
