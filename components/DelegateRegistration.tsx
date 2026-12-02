@@ -238,7 +238,7 @@ export default function DelegateRegistration() {
                 className="w-full border border-line bg-void px-4 py-3.5 text-sm text-ink outline-none transition focus:border-[#3E6BFF]"
               >
                 <option value="" disabled>
-                  Where did you hear about us?*
+                  Where did you hear us?*
                 </option>
 
                 {hearAboutOptions.map((option) => (
