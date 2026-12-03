@@ -14,6 +14,19 @@ const hearAboutOptions = [
   "Other",
 ];
 
+const solutionsOptions = [
+  "AI Governance",
+  "Regulatory Compliance",
+  "Model Risk",
+  "Data Privacy / DPDP",
+  "AI Security",
+  "Audit and Assurance",
+  "Sector-Specific AI",
+  "Cybersecurity",
+  "Agentic AI",
+  "Other",
+];
+
 const initialForm = {
   fullName: "",
   organisation: "",
@@ -22,6 +35,7 @@ const initialForm = {
   phoneNumber: "",
   heardFrom: "",
   referralCode: "",
+  solutionsInterested: [] as string[],
   agreeTerms: false,
   marketingConsent: false,
 };
@@ -39,6 +53,18 @@ export default function DelegateRegistration() {
     setForm((prev) => ({
       ...prev,
       [field]: value,
+    }));
+  };
+
+  // Handle multiple solution selections
+  const handleSolutionChange = (solution: string) => {
+    setForm((prev) => ({
+      ...prev,
+      solutionsInterested: prev.solutionsInterested.includes(solution)
+        ? prev.solutionsInterested.filter(
+            (item) => item !== solution
+          )
+        : [...prev.solutionsInterested, solution],
     }));
   };
 
@@ -123,12 +149,7 @@ export default function DelegateRegistration() {
   return (
     <section
       id="registration"
-      className=" relative mx-auto
-  w-full max-w-xl
-  max-h-[90vh] overflow-y-auto
-  border border-line
-  bg-void
-  p-5 md:p-8"
+      className="relative mx-auto w-full max-w-xl max-h-[90vh] overflow-y-auto border border-line bg-void p-5 md:p-8"
     >
       {/* Background */}
       <div className="pointer-events-none absolute inset-0">
@@ -139,14 +160,10 @@ export default function DelegateRegistration() {
         <div className="absolute -left-40 bottom-0 h-[400px] w-[400px] rounded-full bg-[#3E6BFF]/5 blur-[130px]" />
       </div>
 
-      <div className="relative mx-auto max-w-xl w-full">
+      <div className="relative mx-auto w-full max-w-xl">
 
         {/* Heading */}
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          {/* <p className="label-tag">
-            Delegate invitation
-          </p> */}
-
           <h2 className="mt-6 text-4xl font-medium leading-tight tracking-tight text-ink md:text-5xl">
             Delegate Registration
           </h2>
@@ -193,14 +210,12 @@ export default function DelegateRegistration() {
             />
 
             <Input
-              label="Email (Work Email Only)"
-              type="email"
-              required
-              value={form.email}
-              onChange={(value) =>
-                updateField("email", value)
-              }
-            />
+  label="Official Business Email"
+  type="email"
+  required
+  value={form.email}
+  onChange={(value) => updateField("email", value)}
+/>
 
             <Input
               label="🇮🇳 +91 Phone Number"
@@ -223,7 +238,7 @@ export default function DelegateRegistration() {
                 className="w-full border border-line bg-void px-4 py-3.5 text-sm text-ink outline-none transition focus:border-[#3E6BFF]"
               >
                 <option value="" disabled>
-                  Where did you hear about us?*
+                  Where did you hear us?*
                 </option>
 
                 {hearAboutOptions.map((option) => (
@@ -245,6 +260,50 @@ export default function DelegateRegistration() {
                 updateField("referralCode", value)
               }
             />
+
+          </div>
+
+          {/* Solutions Interested In */}
+          <div className="mt-8">
+
+            <div className="mb-4">
+              <h3 className="text-sm font-medium text-ink">
+                Solutions Interested In
+              </h3>
+
+              <p className="mt-1 text-xs leading-5 text-ink-dim">
+                Select all areas relevant to your interests.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {solutionsOptions.map((solution) => {
+                const isSelected =
+                  form.solutionsInterested.includes(solution);
+
+                return (
+                  <label
+                    key={solution}
+                    className={`flex cursor-pointer items-center gap-3 border px-4 py-3 text-sm transition-all ${
+                      isSelected
+                        ? "border-[#3E6BFF] bg-[#3E6BFF]/10 text-ink"
+                        : "border-line bg-transparent text-ink-dim hover:border-[#3E6BFF]/50"
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={isSelected}
+                      onChange={() =>
+                        handleSolutionChange(solution)
+                      }
+                      className="h-4 w-4 shrink-0 accent-[#3E6BFF]"
+                    />
+
+                    <span>{solution}</span>
+                  </label>
+                );
+              })}
+            </div>
 
           </div>
 
@@ -328,9 +387,7 @@ export default function DelegateRegistration() {
                 disabled:opacity-40
               "
             >
-              {isSubmitting
-                ? "Submitting..."
-                : "Submit"}
+              {isSubmitting ? "Submitting..." : "Submit"}
 
               <span className="transition-transform group-hover:translate-x-1">
                 →
