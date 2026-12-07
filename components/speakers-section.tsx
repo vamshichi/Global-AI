@@ -106,6 +106,13 @@ const speakers = [
     designation: "Founder",
     organisation: "India Blockchain Forum",
     image: "/images/speakers/prasanna-lohar.jpeg",
+  },
+  {
+    id: 14,
+    name: "Pravin Kumar",
+    designation: "Chief Market Information Security Officer and Data Protection Officer",
+    organisation: "National Payments Corporation Of India (NPCI)",
+    image: "/images/speakers/pravin-kumar.png",
   }
   
 ];
