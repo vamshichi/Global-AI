@@ -17,6 +17,10 @@ const associationPartners = [
     name: "Association Partner 2",
     logo: "/images/association-partners/partner-2.png",
   },
+  {
+    name: "Association Partner 3",
+    logo: "/images/association-partners/cai.png",
+  }
   
 ];
 
@@ -136,7 +140,7 @@ export function MediaPartners() {
   </motion.div>
 
   {/* Centre the two logos together */}
-  <div className="mx-auto grid max-w-[900px] grid-cols-2 items-center justify-items-center gap-x-8 gap-y-8 sm:grid-cols-3">
+  <div className="mx-auto grid max-w-[900px] grid-cols-2 items-center justify-items-center gap-x-8 gap-y-8 sm:grid-cols-2">
   {associationPartners.map((partner, index) => (
     <motion.div
       key={partner.name}
