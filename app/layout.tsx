@@ -17,6 +17,7 @@ import "./globals.css";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
 const siteUrl = "https://www.aigrcssummit.in";
+const GTM_ID = "GTM-KDC9BR3V";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -60,15 +61,27 @@ export default function RootLayout({
         <Script
           id="google-tag-manager"
           strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-KDC9BR3V"
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
         />
+
+        {/* Google Analytics / gtag initialization */}
+        <Script
+          id="google-gtag-init"
+          strategy="afterInteractive"
+        >
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </head>
 
       <body className="bg-void font-sans text-ink antialiased selection:bg-signal selection:text-void">
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-KDC9BR3V"
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
             height="0"
             width="0"
             style={{
@@ -77,7 +90,6 @@ export default function RootLayout({
             }}
           />
         </noscript>
-        
 
         {children}
 
