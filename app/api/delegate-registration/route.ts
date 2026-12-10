@@ -364,6 +364,7 @@ Venue: Radisson Blu Mumbai International Airport
       `,
     });
 
+    
     // Delegate thank-you email
     await transporter.sendMail({
       from: `"Global Business Summits Group" <${fromEmail}>`,
@@ -380,11 +381,13 @@ Thank you for registering for the AI GRCS Summit India 2027—an exclusive gathe
 Date: 21st January 2027
 Venue: Radisson Blu Mumbai International Airport
 
-Website: https://aigrcssummit.com
+Website: http://aigrcssummit.com
 
 Your registration request has been received. A team member will be in touch with you shortly with further confirmation.
 
 We look forward to welcoming you to the summit.
+
+For more event updates and sessions please follow our linkedin page : https://www.linkedin.com/showcase/global-ai-grcs-summit-india-2026/
 
 Warm regards,
 Team Global Business Summit Group
@@ -392,6 +395,7 @@ Team Global Business Summit Group
 
       html: `
         <div style="font-family:Arial,sans-serif;color:#263247;max-width:650px;margin:auto;line-height:1.7;border:1px solid #e8edf5;">
+
           <div style="background:#102A56;padding:28px 32px;">
             <h2 style="margin:0;color:#ffffff;font-size:22px;">
               AI GRCS Summit India 2027
@@ -402,23 +406,24 @@ Team Global Business Summit Group
           </div>
 
           <div style="padding:32px;">
+
             <p>Dear ${safe(fullName)},</p>
 
-            <p>Greetings from <strong>AI GRCS Summit India 2027!</strong></p>
+            <p>Greetings from AI GRCS Summit India 2027!</p>
 
             <p>
               Thank you for registering for the AI GRCS Summit India 2027—an exclusive gathering of 200+ senior leaders focused on AI regulations, enterprise governance, and Agentic AI security.
             </p>
 
-            <div style="background:#f3f6fc;padding:20px 24px;margin:24px 0;border-left:4px solid #3E6BFF;">
-              <p style="margin:0 0 10px;"><strong>Date:</strong> 21st January 2027</p>
-              <p style="margin:0;"><strong>Venue:</strong> Radisson Blu Mumbai International Airport</p>
-            </div>
+            <p>
+              Date: 21st January 2027<br/>
+              Venue: Radisson Blu Mumbai International Airport
+            </p>
 
             <p>
-              <strong>Website:</strong>
-              <a href="https://aigrcssummit.com" style="color:#315fce;">
-                aigrcssummit.com
+              Website:
+              <a href="http://aigrcssummit.com" style="color:#315fce;">
+                http://aigrcssummit.com
               </a>
             </p>
 
@@ -426,16 +431,30 @@ Team Global Business Summit Group
               Your registration request has been received. A team member will be in touch with you shortly with further confirmation.
             </p>
 
-            <p>We look forward to welcoming you to the summit.</p>
+            <p>
+              We look forward to welcoming you to the summit.
+            </p>
+
+            <p>
+              For more event updates and sessions please follow our linkedin page :
+              <a
+                href="https://www.linkedin.com/showcase/global-ai-grcs-summit-india-2026/"
+                style="color:#315fce;"
+              >
+                https://www.linkedin.com/showcase/global-ai-grcs-summit-india-2026/
+              </a>
+            </p>
 
             <p style="margin-top:28px;">
               Warm regards,<br/>
-              <strong>Team Global Business Summits Group</strong>
+              Team Global Business Summit Group
             </p>
+
           </div>
         </div>
       `,
     });
+
 
     return NextResponse.json(
       {
