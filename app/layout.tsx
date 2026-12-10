@@ -18,6 +18,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 
 const siteUrl = "https://www.aigrcssummit.in";
 const GTM_ID = "GTM-KDC9BR3V";
+const CLARITY_ID = "zqufkinudm";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -75,6 +76,21 @@ export default function RootLayout({
             gtag('js', new Date());
           `}
         </Script>
+
+        {/* Microsoft Clarity */}
+        <Script
+          id="microsoft-clarity"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+              })(window, document, "clarity", "script", "${CLARITY_ID}");
+            `,
+          }}
+        />
       </head>
 
       <body className="bg-void font-sans text-ink antialiased selection:bg-signal selection:text-void">
