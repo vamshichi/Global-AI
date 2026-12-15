@@ -17,10 +17,10 @@ const associationPartners = [
     name: "Association Partner 2",
     logo: "/images/association-partners/partner-2.png",
   },
-  {
-    name: "Association Partner 3",
-    logo: "/images/association-partners/cai.png",
-  },
+  // {
+  //   name: "Association Partner 3",
+  //   logo: "/images/association-partners/cai.png",
+  // },
   {
     name: "Association Partner 4",
     logo: "/images/association-partners/indiabcf.png",
