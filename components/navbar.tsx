@@ -79,24 +79,37 @@ export function Navbar() {
         )}
       >
         {/* LOGO */}
-        <Link
-          href="/"
-          aria-label="Global AI GRCS Summit home"
-          className="relative z-10 flex shrink-0 items-center"
-          onClick={() => setOpen(false)}
-        >
-          <Image
-            src="/logo.png"
-            alt="Global AI GRCS Summit"
-            width={180}
-            height={60}
-            priority
-            className={cn(
-              "h-12 w-auto object-contain transition-all duration-500 md:h-[58px]",
-              scrolled && "md:h-[48px]"
-            )}
-          />
-        </Link>
+        <div className="relative z-10 flex shrink-0 flex-col items-start">
+          <Link
+            href="/"
+            aria-label="Global AI GRCS Summit home"
+            className="flex items-center"
+            onClick={() => setOpen(false)}
+          >
+            <Image
+              src="/logo.png"
+              alt="Global AI GRCS Summit"
+              width={180}
+              height={60}
+              priority
+              className={cn(
+                "h-12 w-auto object-contain transition-all duration-500 md:h-[58px]",
+                scrolled && "md:h-[48px]"
+              )}
+            />
+          </Link>
+
+          {/* PRESENTING PARTNER LABEL */}
+          <div className="mt-1 flex items-center gap-1.5 pl-0 -translate-x-6">
+            <span className="text-[8px] font-medium uppercase tracking-[0.16em] text-white/45">
+              Presented by
+            </span>
+
+            <span className="text-[9px] font-bold tracking-wide text-[#C5A46D]">
+              OnFinance.ai
+            </span>
+          </div>
+        </div>
 
         {/* DESKTOP NAVIGATION */}
         <nav className="hidden items-center gap-7 xl:flex">
@@ -107,6 +120,7 @@ export function Navbar() {
               className="group relative py-2 text-[12px] font-medium tracking-wide text-white/65 transition-colors duration-300 hover:text-white"
             >
               {link.label}
+
               <span className="absolute bottom-0 left-0 h-[1px] w-0 bg-[#5478FF] transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
@@ -125,6 +139,7 @@ export function Navbar() {
             >
               <Globe2 size={15} />
               Editions
+
               <ChevronDown
                 size={14}
                 className={cn(
@@ -185,6 +200,7 @@ export function Navbar() {
             className="group flex items-center gap-3 rounded-full bg-[#5478FF] px-6 py-3 text-xs font-semibold text-white shadow-lg shadow-[#5478FF]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#3E6BFF] hover:shadow-[#5478FF]/40"
           >
             <span>Become a Sponsor</span>
+
             <ArrowUpRight
               size={15}
               className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -219,6 +235,18 @@ export function Navbar() {
             className="absolute left-0 right-0 top-full z-50 max-h-[calc(100dvh-75px)] overflow-y-auto overscroll-contain border-t border-white/10 bg-[#05070B] shadow-2xl shadow-black/30 xl:hidden"
           >
             <div className="flex flex-col px-5 pb-8 pt-4 sm:px-8 md:px-10">
+
+              {/* MOBILE PRESENTING PARTNER */}
+              <div className="mb-4 flex items-center gap-2 border-b border-white/[0.08] pb-4">
+                <span className="text-[10px] uppercase tracking-[0.15em] text-white/40">
+                  Presented by
+                </span>
+
+                <span className="text-xs font-bold text-[#C5A46D]">
+                  OnFinance.ai
+                </span>
+              </div>
+
               {/* NAVIGATION LINKS */}
               <nav className="flex flex-col">
                 {navLinks.map((link, index) => (
@@ -235,6 +263,7 @@ export function Navbar() {
                     className="group flex min-h-[54px] items-center justify-between gap-3 border-b border-white/[0.08] py-4 text-sm font-medium text-white/75 transition-colors hover:text-white sm:text-base"
                   >
                     {link.label}
+
                     <ArrowUpRight
                       size={17}
                       className="shrink-0 text-white/30"

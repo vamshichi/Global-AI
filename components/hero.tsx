@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 
 import {
   CalendarDays,
@@ -183,7 +184,7 @@ export function Hero() {
     <>
       <section
         id="home"
-        className="relative isolate flex h-[100svh] min-h-[680px] w-full items-center justify-center overflow-hidden bg-[#101827] text-white"
+        className="relative isolate flex h-[100svh] min-h-[780px] w-full items-center justify-center overflow-hidden bg-[#101827] text-white"
       >
         {/* BACKGROUND VIDEO */}
         <div className="absolute inset-0 -z-30 overflow-hidden bg-black">
@@ -200,9 +201,45 @@ export function Hero() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/20 via-transparent to-black/50" />
 
         {/* HERO CONTENT */}
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center justify-center px-5 pb-6 pt-44 text-center sm:px-8 sm:pt-24">
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center justify-center px-5 pb-6 pt-36 text-center sm:px-8 sm:pt-24">
 
-          {/* EYEBROW */}
+          {/* OFFICIAL PRESENTING PARTNER */}
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={reveal}
+            className="mb-6 flex flex-col items-center"
+          >
+            {/* PARTNER LABEL */}
+            <div className="mb-3 flex items-center justify-center gap-3">
+              <span className="h-px w-8 bg-[#C4B5FD]/70" />
+
+              <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#DDD6FE] sm:text-xs">
+                Official Presenting Partner
+              </p>
+
+              <span className="h-px w-8 bg-[#C4B5FD]/70" />
+            </div>
+
+            {/* LOGO CONTAINER */}
+            <div className="relative flex h-[92px] w-[310px] items-center justify-center rounded-lg border border-white/20 bg-white/5 p-2 backdrop-blur-sm sm:h-[100px] sm:w-[200px]">
+              <Image
+                src="/images/onfinance-ai-logo.png"
+                alt="OnFinance AI - Official Presenting Partner"
+                fill
+                priority
+                sizes="440px"
+                className="object-contain p-3"
+              />
+            </div>
+
+            {/* PRESENTS TEXT */}
+            <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/80 sm:text-xs">
+              Proudly Presents
+            </p>
+          </motion.div>
+
+          {/* EVENT EYEBROW */}
           <motion.div
             initial="hidden"
             animate="visible"
@@ -211,8 +248,8 @@ export function Hero() {
           >
             <span className="h-px w-7 bg-[#C4B5FD]" />
 
-            <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#DDD6FE] sm:text-xs">
-              India’s Executive AI Governance Forum AI GRCS Summit India · 2027
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#DDD6FE] sm:text-xs">
+              Global AI GRCS Summit · India 2027 Edition
             </p>
 
             <span className="h-px w-7 bg-[#C4B5FD]" />

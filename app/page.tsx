@@ -11,7 +11,7 @@ import { DelegatesSection } from "@/components/delegates-section";
 import { CtaSection } from "@/components/cta-section";
 import { Footer } from "@/components/footer";
 import { SponsorshipBenefits } from "@/components/SponsorshipBenefits";
-import { MediaPartners } from "@/components/MediaPartners";
+import MediaPartners from "@/components/MediaPartners";
 import ContactCTASection from "@/components/ContactCTASection";
 import { Suspense } from "react";
 
