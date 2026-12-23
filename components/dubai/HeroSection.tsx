@@ -386,13 +386,22 @@ export function HeroSection() {
 
                 <div className="mt-8 flex items-center gap-3">
                   <div className="h-px w-10 bg-amber-200/70" />
+<motion.div
+  variants={reveal}
+  initial="hidden"
+  animate="visible"
+  className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2"
+>
+  <span className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-200">
+    Dubai, United Arab Emirates
+  </span>
 
-                  <span
-                    className="text-[10px] uppercase
-                      tracking-[0.2em] text-white/55"
-                  >
-                    Dubai Edition · 2027
-                  </span>
+  {/* <span className="hidden h-4 w-px bg-white/30 sm:block" /> */}
+
+  <span className="text-xs uppercase tracking-[0.18em] text-white/65">
+    7–8 April 2027
+  </span>
+</motion.div>
                 </div>
               </div>
             </div>

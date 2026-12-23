@@ -19,9 +19,14 @@ import { usePathname } from "next/navigation";
 import { useRegistrationModal } from "@/components/RegistrationModalProvider";
 
 const editions = [
-  { label: "India", href: "/" },
+  { label: "India – Mumbai", href: "/" },
   { label: "Dubai", href: "/dubai" },
+  { label: "Bengaluru", href: "/bangalore" },
   { label: "Malaysia", href: "/malaysia" },
+  { label: "Philippines", href: "/philippines" },
+  { label: "Australia", href: "/australia" },
+  { label: "Saudi Arabia", href: "/saudi" },
+  { label: "Delhi", href: "/delhi" },
 ];
 
 export function Navbar() {

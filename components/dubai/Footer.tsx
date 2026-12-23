@@ -202,7 +202,7 @@ export default function Footer() {
 
                 <div>
                   <p className="text-sm text-white">
-                    6 August 2027
+                    7–8 April 2027
                   </p>
                   <p className="mt-1 text-xs text-white/45">
                     Dubai Edition
