@@ -154,6 +154,13 @@ const speakers = [
     image: "/images/speakers/shabbir-badra.jpeg",
   },
   {
+    id: 17,
+    name: "Sireesh Sriramula",
+    designation: "Managing Director",
+    organisation: "State Street",
+    image: "/images/speakers/sireesh-sriramula.jpg",
+  },
+  {
     id: 18,
     name: "Sarang B. Nagmote",
     designation: "Data Protection Officer (DPO)",
